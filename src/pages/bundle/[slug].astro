@@ -1,4 +1,12 @@
 ---
+/**
+ * Bundle Detail Page — Dynamic SSR route [slug].astro
+ *
+ * Renders a bundle page showing all packs included in a collection.
+ * Uses a single nested Supabase query to fetch the bundle, its category,
+ * and all related packs through the bundle_packs junction table.
+ * The `relatedPacks` array is flattened from the join result for rendering.
+ */
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/layout/Navbar.astro';
 import Footer from '../../components/layout/Footer.astro';

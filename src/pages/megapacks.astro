@@ -1,4 +1,12 @@
 ---
+/**
+ * Mega Packs Catalog — Full product catalog with category filtering
+ *
+ * Fetches all packs from Supabase at request time (SSR) and renders them
+ * in a responsive grid. The CategoryFilters component enables client-side
+ * filtering by toggling visibility of `.product-card-wrapper` elements
+ * based on their `data-category` attribute — no additional API calls needed.
+ */
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -8,7 +16,7 @@ import CatalogUpsell from '../components/catalog/CatalogUpsell.astro';
 import ProductCard from '../components/shared/ProductCard.astro';
 import { supabase } from '../lib/supabase';
 
-// Fetch all packs with categories for filtering
+// Fetch all packs with their category relationship for rendering and filtering
 const { data: packs, error } = await supabase
   .from('packs')
   .select('*, categories(*)')

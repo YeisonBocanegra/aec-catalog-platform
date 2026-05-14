@@ -1,4 +1,14 @@
 ---
+/**
+ * Landing Page — Ingeniería Extrema Media
+ *
+ * Composes the full homepage from modular sections.
+ * Each section is a self-contained Astro component that fetches
+ * its own data from Supabase when needed (Catalog, Bundles).
+ *
+ * Section order follows a conversion funnel:
+ *   Hero → Marquee → Process → Catalog → Bundles → Testimonials → CTA
+ */
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/layout/Navbar.astro';
 import Hero from '../components/home/Hero.astro';

@@ -1,12 +1,24 @@
+/**
+ * Supabase Client Configuration
+ *
+ * Initializes the Supabase client for SSR (server-side rendering) in Astro.
+ * Uses public environment variables to connect to the PostgreSQL database.
+ * The anon key provides read-only access enforced by Row Level Security (RLS).
+ *
+ * Required env vars (see .env.example):
+ *   - PUBLIC_SUPABASE_URL
+ *   - PUBLIC_SUPABASE_ANON_KEY
+ */
 import { createClient } from '@supabase/supabase-js'
 
-// Usamos variables de entorno para permitir que Vercel sincronice con la DB correcta
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || 'https://rivincfuelyyjiamfins.supabase.co';
-const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpdmluY2Z1ZWx5eWppYW1maW5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NDg3MjAsImV4cCI6MjA5MDIyNDcyMH0.awAl5v8Tn0oVZ8FYyXZzAeNiIKAne1iY5sWbFlcJVK8';
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
 
-// Validación básica para evitar crashes en SSR si faltan las variables en Vercel
 if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Supabase credentials missing. Check Vercel Environment Variables.');
+  throw new Error(
+    'Supabase credentials missing. ' +
+    'Set PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY in your .env file or Vercel dashboard.'
+  );
 }
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);

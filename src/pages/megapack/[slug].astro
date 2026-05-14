@@ -1,4 +1,16 @@
 ---
+/**
+ * Megapack Detail Page — Dynamic SSR route [slug].astro
+ *
+ * Renders a complete product page from a single Supabase row.
+ * Two queries execute per request:
+ *   1. Fetch the pack by slug (with its category for accent colors)
+ *   2. Fetch the associated bundle via the bundle_packs junction table
+ *
+ * All sections (Hero, Dashboard, Drive Mockup, Benefits, FAQ, CTA)
+ * receive the pack object as a prop and render conditionally based
+ * on which fields are populated in the database row.
+ */
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/layout/Navbar.astro';
 import Footer from '../../components/layout/Footer.astro';
